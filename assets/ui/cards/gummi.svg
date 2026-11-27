@@ -58,5 +58,5 @@
 </svg>
 
 <rect x="18" y="178" width="164" height="84" rx="8" fill="#fffbe8" opacity=".93"/>
-<text x="100" y="200" text-anchor="middle" font-family="system-ui,Segoe UI,Roboto,sans-serif" font-weight="650" font-size="13.5" fill="#2b2418"><tspan x="100" dy="0">Wird hochgehalten und</tspan><tspan x="100" dy="17">geworfen. Prallt weit</tspan><tspan x="100" dy="17">von Wänden ab und trifft</tspan><tspan x="100" dy="17">um die Ecke.</tspan></text>
+<text x="100" y="200" text-anchor="middle" font-family="system-ui,Segoe UI,Roboto,sans-serif" font-weight="650" font-size="13.5" fill="#2b2418"><tspan x="100" dy="0">Wird immer geworfen.</tspan><tspan x="100" dy="17">Springt hoch vom Boden</tspan><tspan x="100" dy="17">ab und explodiert sofort</tspan><tspan x="100" dy="17">an Wänden und Gegnern.</tspan></text>
 </svg>
