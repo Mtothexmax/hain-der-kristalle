@@ -47,7 +47,7 @@
     // window.engine.call(name, args) is installed by the engine once ready (AI/debug API).
     window.addEventListener('engine-ready', () => document.getElementById('loading')?.remove());
     import init from './pkg/game.js';
-    const WASM_BYTES = 7050664;
+    const WASM_BYTES = 7281370;
     const show = (t) => { const el = document.getElementById('loading'); if (el) el.textContent = t; };
     (async () => {
       const res = await fetch('./pkg/game_bg.wasm');
