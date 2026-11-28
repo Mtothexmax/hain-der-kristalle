@@ -388,6 +388,10 @@ function __wbg_get_imports() {
         __wbg_dispatchWorkgroups_edc36bb2fb80edfc: function(arg0, arg1, arg2) {
             arg0.dispatchWorkgroups(arg1 >>> 0, arg2 >>> 0);
         },
+        __wbg_documentElement_3f718a9a39a893d3: function(arg0) {
+            const ret = arg0.documentElement;
+            return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
+        },
         __wbg_document_9854e03c05fc8834: function(arg0) {
             const ret = arg0.document;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);

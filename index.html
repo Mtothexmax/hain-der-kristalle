@@ -4,7 +4,7 @@
   <link rel="icon" href="data:,">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hain der Kristalle</title>
+  <title>Grove of Crystals</title>
   <style>
     html, body { margin: 0; height: 100%; overflow: hidden; background: #1b2433; font: 14px/1.4 system-ui, sans-serif; color: #f2f2f2; }
     #canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
@@ -41,14 +41,18 @@
 <body>
   <canvas id="canvas"></canvas>
   <div id="ui"><div class="hud"></div></div>
-  <div id="loading">Lädt … 0 %</div>
+  <div id="loading"></div>
   <script src="./launch.js"></script>
   <script type="module">
     // window.engine.call(name, args) is installed by the engine once ready (AI/debug API).
     window.addEventListener('engine-ready', () => document.getElementById('loading')?.remove());
     import init from './pkg/game.js';
-    const WASM_BYTES = 7281370;
+    const WASM_BYTES = 7448124;
+    const DE = (() => { try { const l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('zelda.locale') || 'en'; return l.toLowerCase().startsWith('de'); } catch (e) { return false; } })();
+    const L = DE ? { loading: 'Lädt …', start: 'Startet …', title: 'Hain der Kristalle' } : { loading: 'Loading …', start: 'Starting …', title: 'Grove of Crystals' };
+    document.title = L.title;
     const show = (t) => { const el = document.getElementById('loading'); if (el) el.textContent = t; };
+    show(L.loading + ' 0 %');
     (async () => {
       const res = await fetch('./pkg/game_bg.wasm');
       if (!res.ok || !res.body) return init();
@@ -60,12 +64,12 @@
         if (done) break;
         parts.push(value);
         got += value.length;
-        show('Lädt … ' + Math.min(99, Math.floor((got / WASM_BYTES) * 100)) + ' %');
+        show(L.loading + ' ' + Math.min(99, Math.floor((got / WASM_BYTES) * 100)) + ' %');
       }
       const buf = new Uint8Array(got);
       let o = 0;
       for (const p of parts) { buf.set(p, o); o += p.length; }
-      show('Startet …');
+      show(L.start);
       return init({ module_or_path: buf });
     })().catch((e) => {
       console.error(e);
