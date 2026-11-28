@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- a fist (no weapon yet): four curled fingers, the thumb across them, the wrist below -->
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd7b0"/>
+      <stop offset="1" stop-color="#e9a774"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#7a4a2a" stroke-width="2.6" stroke-linejoin="round" fill="url(#skin)">
+    <path d="M20 46 L20 58 L40 58 L40 46 Z"/>
+    <rect x="12" y="16" width="11" height="17" rx="5.5"/>
+    <rect x="22" y="12" width="11" height="20" rx="5.5"/>
+    <rect x="32" y="13" width="11" height="19" rx="5.5"/>
+    <rect x="42" y="17" width="10" height="16" rx="5"/>
+    <path d="M11 30 C10 40 14 48 24 49 L40 49 C48 49 53 43 52 33 L52 28 L11 28 Z"/>
+    <path d="M14 33 C20 30 30 31 36 36 C33 39 26 40 18 38 Z" fill="#f6c194"/>
+  </g>
+  <g stroke="#b7774a" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <path d="M27 20 L28 25"/><path d="M37 21 L37 25"/><path d="M47 23 L47 27"/>
+  </g>
+</svg>
