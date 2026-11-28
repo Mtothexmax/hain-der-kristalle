@@ -1,0 +1,11 @@
+{
+  "_about": "Feature flags for testing (src/toggles.rs), chosen by the page URL's hash: index.html#burgfeld starts a new game (Start on the title screen) there. Without a hash the story starts in Lindenhain as for every player. Per flag: level = meadow | village | forest | town | temple; pos = [x, y, z] (feet; leave out for the level's own entry); yaw = facing (radians, 0 = north); give = stick, sword, shield, helmet, dams (Burgfeld's brook freed), source (Burgfeld's spring freed). A level's name works as a hash too (#town).",
+  "flags": {
+    "lindenhain": { "level": "village", "give": [] },
+    "wald": { "level": "forest", "give": ["stick"] },
+    "burgfeld": { "level": "town", "pos": [0, 0, 24], "yaw": 0, "give": ["stick"] },
+    "quelle": { "level": "town", "pos": [20.7, -1, -11], "yaw": 0, "give": ["stick", "helmet", "dams"] },
+    "wiese": { "level": "meadow", "give": ["stick", "helmet", "source"] },
+    "tempel": { "level": "temple", "give": ["stick", "sword", "shield", "helmet", "source"] }
+  }
+}

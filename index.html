@@ -41,13 +41,33 @@
 <body>
   <canvas id="canvas"></canvas>
   <div id="ui"><div class="hud"></div></div>
-  <div id="loading">loading …</div>
+  <div id="loading">Lädt … 0 %</div>
   <script src="./launch.js"></script>
   <script type="module">
     // window.engine.call(name, args) is installed by the engine once ready (AI/debug API).
     window.addEventListener('engine-ready', () => document.getElementById('loading')?.remove());
     import init from './pkg/game.js';
-    init().catch((e) => {
+    const WASM_BYTES = 7050664;
+    const show = (t) => { const el = document.getElementById('loading'); if (el) el.textContent = t; };
+    (async () => {
+      const res = await fetch('./pkg/game_bg.wasm');
+      if (!res.ok || !res.body) return init();
+      const reader = res.body.getReader();
+      const parts = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        parts.push(value);
+        got += value.length;
+        show('Lädt … ' + Math.min(99, Math.floor((got / WASM_BYTES) * 100)) + ' %');
+      }
+      const buf = new Uint8Array(got);
+      let o = 0;
+      for (const p of parts) { buf.set(p, o); o += p.length; }
+      show('Startet …');
+      return init({ module_or_path: buf });
+    })().catch((e) => {
       console.error(e);
       document.getElementById('loading').textContent = 'WASM start failed: ' + e;
       (window.engine ??= {}).fatal = String(e);
