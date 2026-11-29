@@ -47,7 +47,7 @@
     // window.engine.call(name, args) is installed by the engine once ready (AI/debug API).
     window.addEventListener('engine-ready', () => document.getElementById('loading')?.remove());
     import init from './pkg/game.js';
-    const WASM_BYTES = 7448124;
+    const WASM_BYTES = 7507506;
     const DE = (() => { try { const l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('zelda.locale') || 'en'; return l.toLowerCase().startsWith('de'); } catch (e) { return false; } })();
     const L = DE ? { loading: 'Lädt …', start: 'Startet …', title: 'Hain der Kristalle' } : { loading: 'Loading …', start: 'Starting …', title: 'Grove of Crystals' };
     document.title = L.title;
